@@ -1,6 +1,6 @@
 function Footer() {
   return (
-    <footer className="border-t border-(--color-details) rounded-2xl py-15">
+    <footer id="contacto" className="border-t border-(--color-details) rounded-2xl py-15">
       <div className="w-9/10 mx-auto ">
         <nav>
           <ul className="flex flex-wrap gap-8 justify-evenly">

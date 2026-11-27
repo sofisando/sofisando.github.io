@@ -18,9 +18,9 @@ function Projects() {
   return (
     <section id="proyectos" className="py-8">
       <div className="w-9/10 mx-auto">
-        <h2 className="text-3xl font-bold mb-6">
+        <h1 className="text-3xl font-bold mb-6">
           Mis proyectos
-        </h2>
+        </h1>
 
         <label htmlFor="technology-filter" className="mr-3">
           Filtrar por tecnología:

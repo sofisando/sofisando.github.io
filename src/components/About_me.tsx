@@ -3,7 +3,10 @@ import { Code2, Sparkles } from "lucide-react";
 
 function About_me() {
   return (
-    <section className="relative isolate w-7/10 max-w-7xl mx-auto py-16 md:py-24">
+    <section
+      id="about"
+      className="relative isolate w-7/10 max-w-7xl mx-auto py-16 md:py-24"
+    >
       {/* Resplandor ambiental */}
       <div
         className="absolute right-0 bottom-0
@@ -114,12 +117,12 @@ function About_me() {
             />
           </svg>
 
-
-         {/* Marco de la fotografía */}
-          <div className="relative w-full max-w-sm aspect-4/5
+          {/* Marco de la fotografía */}
+          <div
+            className="relative w-full max-w-sm aspect-4/5
             overflow-hidden rounded-t-[48%] rounded-b-3xl
-            border border-(--color-details)">
-
+            border border-(--color-details)"
+          >
             <img
               src={yo}
               alt="Retrato de Sofía Sandobal"
