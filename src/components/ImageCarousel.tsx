@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useEffect, useRef, useState } from "react";
 
 interface ImageCarouselProps {
   images: string[];
@@ -7,29 +8,81 @@ interface ImageCarouselProps {
 
 function ImageCarousel({ images, title }: ImageCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [direction, setDirection] = useState<"next" | "previous">("next");
+
+  const loadedImages = useRef<Set<string>>(new Set());
+
+  // Precarga las imágenes del carrusel
+  useEffect(() => {
+    images.forEach((src) => {
+      const image = new Image();
+
+      image.onload = () => {
+        loadedImages.current.add(src);
+      };
+
+      image.src = src;
+
+      if (image.complete && image.naturalWidth > 0) {
+        loadedImages.current.add(src);
+      }
+    });
+  }, [images]);
 
   if (images.length === 0) return null;
 
+  // Cambia de imagen solamente cuando está cargada
+  const changeImage = (
+    nextIndex: number,
+    nextDirection: "next" | "previous"
+  ) => {
+    if (nextIndex === currentIndex) return;
+
+    const src = images[nextIndex];
+
+    setDirection(nextDirection);
+
+    if (loadedImages.current.has(src)) {
+      setCurrentIndex(nextIndex);
+      return;
+    }
+
+    const image = new Image();
+
+    image.onload = () => {
+      loadedImages.current.add(src);
+      setCurrentIndex(nextIndex);
+    };
+
+    image.src = src;
+  };
+
   const previousImage = () => {
-    setCurrentIndex((current) =>
-      current === 0 ? images.length - 1 : current - 1,
-    );
+    const nextIndex =
+      currentIndex === 0 ? images.length - 1 : currentIndex - 1;
+
+    changeImage(nextIndex, "previous");
   };
 
   const nextImage = () => {
-    setCurrentIndex((current) =>
-      current === images.length - 1 ? 0 : current + 1,
-    );
+    const nextIndex =
+      currentIndex === images.length - 1 ? 0 : currentIndex + 1;
+
+    changeImage(nextIndex, "next");
   };
 
   return (
     <div className="mb-14">
-      <div className="relative overflow-hidden rounded-3xl border border-(--color-details) bg-black/20">
-        <div className="flex items-center justify-center min-h-70 max-h-120">
+      <div className="relative w-full h-[clamp(17.5rem,56.25vw,30rem)] overflow-hidden rounded-3xl border border-(--color-details) bg-black/20">
+
+        <div
+          key={currentIndex}
+          className={`absolute inset-0 flex items-center justify-center animate-carousel-${direction}`}
+        >
           <img
             src={images[currentIndex]}
             alt={`${title} - imagen ${currentIndex + 1} de ${images.length}`}
-            className="max-w-full max-h-120 object-contain"
+            className="max-w-full max-h-full object-contain"
           />
         </div>
 
@@ -62,7 +115,12 @@ function ImageCarousel({ images, title }: ImageCarouselProps) {
             <button
               key={index}
               type="button"
-              onClick={() => setCurrentIndex(index)}
+              onClick={() =>
+                changeImage(
+                  index,
+                  index > currentIndex ? "next" : "previous"
+                )
+              }
               aria-label={`Ver imagen ${index + 1}`}
               aria-current={currentIndex === index ? "true" : undefined}
               className={`w-3 h-3 rounded-full transition-colors ${
