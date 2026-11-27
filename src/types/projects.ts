@@ -23,6 +23,7 @@ export interface Project {
   shortDescription: string;
   description: string;
   image: string;
+  images?: string[];
   technologies: string[];
   categories: string[];
   status: string;

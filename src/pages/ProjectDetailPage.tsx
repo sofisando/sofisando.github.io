@@ -4,6 +4,7 @@ import Footer from "../components/Footer";
 import TechnicalSection from "../components/TechnicalSection";
 import { projects } from "../data/projects";
 import { technologies } from "../data/technologies";
+import ImageCarousel from "../components/ImageCarousel";
 
 function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -116,14 +117,11 @@ function ProjectDetailPage() {
           </div>
         </header>
 
-        {/* Imagen del proyecto */}
-        <div className="mb-14 overflow-hidden rounded-3xl border border-(--color-details)">
-          <img
-            src={project.image}
-            alt={`Imagen de ${project.title}`}
-            className="w-full max-h-120 object-cover"
-          />
-        </div>
+        {/* Galería de imágenes del proyecto */}
+        <ImageCarousel
+          images={project.images?.length ? project.images : [project.image]}
+          title={project.title}
+        />
 
         {/* Secciones técnicas dinámicas */}
         {project.sections.length > 0 && (

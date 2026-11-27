@@ -18,7 +18,7 @@ function Projects() {
   return (
     <section id="proyectos" className="py-8">
       <div className="w-9/10 mx-auto">
-        <h1 className="text-3xl font-bold mb-6">
+        <h1 className="text-3xl font-bold mb-6"> 
           Mis proyectos
         </h1>
 

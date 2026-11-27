@@ -1,5 +1,8 @@
 import type { Project } from "../types/projects";
 import imgForIt from "../assets/imgForIT.png";
+import imgForIt2 from "../assets/imgForIt2.png";
+import imgForIt3 from "../assets/imgForIt3.png";
+import imgForIt4 from "../assets/imgForIt4.png";
 
 export const projects: Project[] = [
   {
@@ -12,6 +15,13 @@ export const projects: Project[] = [
     description:
       "ForIt es un e-commerce en desarrollo orientado a construir un backend mantenible y seguro. La organización del código separa las responsabilidades del negocio de los detalles de infraestructura, mientras que el diseño de la base de datos contempla la gestión de roles y permisos.",
     image: imgForIt,
+
+    images: [
+    imgForIt,
+    imgForIt2,
+    imgForIt3,
+    imgForIt4,
+  ],
 
     technologies: [
       "typescript",
