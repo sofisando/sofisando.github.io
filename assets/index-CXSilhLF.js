@@ -14,11 +14,16 @@ Error generating stack: `+e.message+`
     after:transition-all after:duration-300
     hover:after:w-full
   `,a=()=>t(!1);return(0,j.jsx)(`nav`,{"aria-label":`Navegación principal`,className:`
-        sticky top-0 z-50
-        py-6 rounded-2xl
-        transition-all duration-300
-        ${n?`bg-(--bg)/95 shadow-lg border-b border-(--color-details)/30`:`bg-transparent border-b border-transparent`}
-      `,children:(0,j.jsxs)(`div`,{className:`flex w-9/10 mx-auto justify-end items-center relative`,children:[(0,j.jsx)(`button`,{type:`button`,onClick:()=>t(!e),className:`z-50 md:hidden`,"aria-label":e?`Cerrar menú`:`Abrir menú`,"aria-expanded":e,"aria-controls":`navbar-menu`,children:e?(0,j.jsxs)(`svg`,{className:`w-7 h-7 stroke-(--color-details)`,fill:`none`,viewBox:`0 0 24 24`,strokeWidth:`2`,stroke:`currentColor`,"aria-hidden":`true`,children:[(0,j.jsx)(`path`,{d:`M18 6 6 18`}),(0,j.jsx)(`path`,{d:`m6 6 12 12`})]}):(0,j.jsxs)(`svg`,{className:`w-7 h-7 stroke-(--color-details)`,fill:`none`,viewBox:`0 0 24 24`,strokeWidth:`2`,stroke:`currentColor`,"aria-hidden":`true`,children:[(0,j.jsx)(`path`,{d:`M4 5h16`}),(0,j.jsx)(`path`,{d:`M4 12h16`}),(0,j.jsx)(`path`,{d:`M4 19h16`})]})}),(0,j.jsxs)(`ul`,{id:`navbar-menu`,className:`
+      sticky top-0 z-50
+      py-2 md:py-6 rounded-2xl
+      transition-[background-color,box-shadow] duration-300
+      ${n?`md:bg-(--bg)/95 md:shadow-lg md:border-b md:border-(--color-details)/30`:`md:bg-transparent md:shadow-none md:border-b md:border-transparent`}
+    `,children:(0,j.jsxs)(`div`,{className:`flex w-9/10 mx-auto justify-end items-center relative`,children:[(0,j.jsx)(`button`,{type:`button`,onClick:()=>t(!e),className:`
+            z-50 md:hidden
+            p-2.5 rounded-xl
+            transition-[background-color,box-shadow] duration-300
+            ${n?`bg-(--bg)/95 shadow-lg border border-(--color-details)/30`:`bg-transparent shadow-none border border-transparent`}
+          `,"aria-label":e?`Cerrar menú`:`Abrir menú`,"aria-expanded":e,"aria-controls":`navbar-menu`,children:e?(0,j.jsxs)(`svg`,{className:`w-7 h-7 stroke-(--color-details)`,fill:`none`,viewBox:`0 0 24 24`,strokeWidth:`2`,stroke:`currentColor`,"aria-hidden":`true`,children:[(0,j.jsx)(`path`,{d:`M18 6 6 18`}),(0,j.jsx)(`path`,{d:`m6 6 12 12`})]}):(0,j.jsxs)(`svg`,{className:`w-7 h-7 stroke-(--color-details)`,fill:`none`,viewBox:`0 0 24 24`,strokeWidth:`2`,stroke:`currentColor`,"aria-hidden":`true`,children:[(0,j.jsx)(`path`,{d:`M4 5h16`}),(0,j.jsx)(`path`,{d:`M4 12h16`}),(0,j.jsx)(`path`,{d:`M4 19h16`})]})}),(0,j.jsxs)(`ul`,{id:`navbar-menu`,className:`
             fixed inset-0 z-40
             flex flex-col items-center justify-center gap-8
             bg-(--bg)
@@ -80,7 +85,7 @@ Error generating stack: `+e.message+`
             inline-block
             bg-(--color-button) text-black
             py-3 px-6 rounded-full
-          `,children:`Ver proyecto`})]})]})}function Gr(){let[e,t]=(0,_.useState)(`all`),n=e===`all`?Hr:Hr.filter(t=>t.technologies.includes(e));return(0,j.jsxs)(`section`,{id:`proyectos`,className:`py-8 scroll-mt-10 md:scroll-mt-14`,children:[(0,j.jsxs)(`div`,{className:`w-9/10 mx-auto`,children:[(0,j.jsx)(`h1`,{className:`text-3xl font-bold mb-6`,children:`Mis proyectos`}),(0,j.jsx)(`label`,{htmlFor:`technology-filter`,className:`mr-3`,children:`Filtrar por tecnología:`}),(0,j.jsxs)(`select`,{id:`technology-filter`,value:e,onChange:e=>t(e.target.value),className:`rounded-lg p-2 bg-(--bg) border border-(--color-details)`,children:[(0,j.jsx)(`option`,{value:`all`,children:`Todas`}),Object.values(Ur).map(e=>(0,j.jsx)(`option`,{value:e.id,children:e.name},e.id))]})]}),n.length>0?n.map(e=>(0,j.jsx)(Wr,{project:e},e.id)):(0,j.jsx)(`p`,{className:`w-9/10 mx-auto py-8`,children:`No hay proyectos con esa tecnología.`})]})}function Kr(){return(0,j.jsx)(`footer`,{id:`contacto`,className:`border-t border-(--color-details) rounded-2xl py-15`,children:(0,j.jsx)(`div`,{className:`w-9/10 mx-auto `,children:(0,j.jsx)(`nav`,{children:(0,j.jsxs)(`ul`,{className:`flex flex-wrap gap-8 justify-evenly`,children:[(0,j.jsx)(`li`,{children:(0,j.jsx)(`a`,{href:`https://github.com/sofisando`,className:`relative inline-block after:absolute after:left-0 after:bottom-0 
+          `,children:`Ver proyecto`})]})]})}function Gr(){let[e,t]=(0,_.useState)(`all`),n=e===`all`?Hr:Hr.filter(t=>t.technologies.includes(e));return(0,j.jsxs)(`section`,{id:`proyectos`,className:`py-8 md:scroll-mt-16`,children:[(0,j.jsxs)(`div`,{className:`w-9/10 mx-auto`,children:[(0,j.jsx)(`h1`,{className:`text-3xl font-bold mb-6`,children:`Mis proyectos`}),(0,j.jsx)(`label`,{htmlFor:`technology-filter`,className:`mr-3`,children:`Filtrar por tecnología:`}),(0,j.jsxs)(`select`,{id:`technology-filter`,value:e,onChange:e=>t(e.target.value),className:`rounded-lg p-2 bg-(--bg) border border-(--color-details)`,children:[(0,j.jsx)(`option`,{value:`all`,children:`Todas`}),Object.values(Ur).map(e=>(0,j.jsx)(`option`,{value:e.id,children:e.name},e.id))]})]}),n.length>0?n.map(e=>(0,j.jsx)(Wr,{project:e},e.id)):(0,j.jsx)(`p`,{className:`w-9/10 mx-auto py-8`,children:`No hay proyectos con esa tecnología.`})]})}function Kr(){return(0,j.jsx)(`footer`,{id:`contacto`,className:`border-t border-(--color-details) rounded-2xl py-15`,children:(0,j.jsx)(`div`,{className:`w-9/10 mx-auto `,children:(0,j.jsx)(`nav`,{children:(0,j.jsxs)(`ul`,{className:`flex flex-wrap gap-8 justify-evenly`,children:[(0,j.jsx)(`li`,{children:(0,j.jsx)(`a`,{href:`https://github.com/sofisando`,className:`relative inline-block after:absolute after:left-0 after:bottom-0 
               after:h-px after:w-0 after:bg-(--color-details) 
               after:transition-all after:duration-300 hover:after:w-full`,children:`GitHub`})}),(0,j.jsx)(`li`,{children:(0,j.jsx)(`a`,{href:`https://www.linkedin.com/in/sofia-sandobal/`,className:`relative inline-block after:absolute after:left-0 after:bottom-0 
               after:h-px after:w-0 after:bg-(--color-details) 
