@@ -1,7 +1,22 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 30);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   const linkClass = `
     relative inline-block
@@ -17,10 +32,18 @@ function Navbar() {
   return (
     <nav
       aria-label="Navegación principal"
-      className="relative z-50 py-6 border-b border-(--color-details) rounded-2xl"
+      className={`
+        sticky top-0 z-50
+        py-6 rounded-2xl
+        transition-all duration-300
+        ${
+          scrolled
+            ? "bg-(--bg)/95 shadow-lg border-b border-(--color-details)/30"
+            : "bg-transparent border-b border-transparent"
+        }
+      `}
     >
       <div className="flex w-9/10 mx-auto justify-end items-center relative">
-
         {/* Botón mobile */}
         <button
           type="button"
@@ -62,33 +85,30 @@ function Navbar() {
         <ul
           id="navbar-menu"
           className={`
-            flex gap-8 items-center
+            fixed inset-0 z-40
+            flex flex-col items-center justify-center gap-8
+            bg-(--bg)
+            transition-all duration-300
 
-            fixed inset-0 z-40 bg-(--bg) flex-col justify-center
-            transition-transform duration-300
+            ${
+              open
+                ? "translate-y-0 opacity-100 visible"
+                : "-translate-y-full opacity-0 invisible"
+            }
 
-            ${open ? "translate-y-0" : "-translate-y-full"}
-
-            md:static md:flex md:flex-row
-            md:translate-y-0 md:bg-transparent
+            md:visible md:opacity-100 md:translate-y-0
+            md:static md:flex md:flex-row md:justify-end
+            md:bg-transparent
           `}
         >
           <li>
-            <a
-              href="#about"
-              className={linkClass}
-              onClick={closeMenu}
-            >
+            <a href="#about" className={linkClass} onClick={closeMenu}>
               Acerca de mí
             </a>
           </li>
 
           <li>
-            <a
-              href="#proyectos"
-              className={linkClass}
-              onClick={closeMenu}
-            >
+            <a href="#proyectos" className={linkClass} onClick={closeMenu}>
               Proyectos
             </a>
           </li>
@@ -103,7 +123,6 @@ function Navbar() {
             </a>
           </li>
         </ul>
-
       </div>
     </nav>
   );
