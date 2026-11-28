@@ -33,22 +33,31 @@ function Navbar() {
     <nav
       aria-label="Navegación principal"
       className={`
-        sticky top-0 z-50
-        py-6 rounded-2xl
-        transition-all duration-300
-        ${
-          scrolled
-            ? "bg-(--bg)/95 shadow-lg border-b border-(--color-details)/30"
-            : "bg-transparent border-b border-transparent"
-        }
-      `}
+      sticky top-0 z-50
+      py-2 md:py-6 rounded-2xl
+      transition-[background-color,box-shadow] duration-300
+      ${
+        scrolled
+          ? "md:bg-(--bg)/95 md:shadow-lg md:border-b md:border-(--color-details)/30"
+          : "md:bg-transparent md:shadow-none md:border-b md:border-transparent"
+      }
+    `}
     >
       <div className="flex w-9/10 mx-auto justify-end items-center relative">
         {/* Botón mobile */}
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="z-50 md:hidden"
+          className={`
+            z-50 md:hidden
+            p-2.5 rounded-xl
+            transition-[background-color,box-shadow] duration-300
+            ${
+              scrolled
+                ? "bg-(--bg)/95 shadow-lg border border-(--color-details)/30"
+                : "bg-transparent shadow-none border border-transparent"
+            }
+          `}
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={open}
           aria-controls="navbar-menu"
