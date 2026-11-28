@@ -1,13 +1,13 @@
 import { HashRouter, Routes, Route, Navigate } from "react-router";
-
+import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
-
 import "./App.css";
 
 function App() {
   return (
     <HashRouter>
+      <ScrollToTop />
       <div className="relative min-h-screen">
         {/* Fondo global */}
         <div className="absolute inset-0 -z-10 overflow-hidden">

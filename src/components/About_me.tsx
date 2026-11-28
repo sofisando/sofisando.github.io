@@ -5,7 +5,7 @@ function About_me() {
   return (
     <section
       id="about"
-      className="relative isolate w-7/10 max-w-7xl mx-auto"
+      className="relative isolate w-7/10 max-w-7xl mx-auto scroll-mt-8 md:scroll-mt-18"
     >
       {/* Resplandor ambiental */}
       <div
